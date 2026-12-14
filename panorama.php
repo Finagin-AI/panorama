@@ -22,7 +22,31 @@ if ($quality === false || !is_file($input) || !is_readable($input)) {
 try {
     $image = new Imagick();
     $image->readImage($input . '[0]');
-    $image->autoOrientImage();
+    // Normalize all EXIF orientations without relying on autoOrientImage().
+    switch ($image->getImageOrientation()) {
+        case Imagick::ORIENTATION_TOPRIGHT:
+            $image->flopImage();
+            break;
+        case Imagick::ORIENTATION_BOTTOMRIGHT:
+            $image->rotateImage(new ImagickPixel('none'), 180);
+            break;
+        case Imagick::ORIENTATION_BOTTOMLEFT:
+            $image->flipImage();
+            break;
+        case Imagick::ORIENTATION_LEFTTOP:
+            $image->transposeImage();
+            break;
+        case Imagick::ORIENTATION_RIGHTTOP:
+            $image->rotateImage(new ImagickPixel('none'), 90);
+            break;
+        case Imagick::ORIENTATION_RIGHTBOTTOM:
+            $image->transverseImage();
+            break;
+        case Imagick::ORIENTATION_LEFTBOTTOM:
+            $image->rotateImage(new ImagickPixel('none'), 270);
+            break;
+    }
+    $image->setImageOrientation(Imagick::ORIENTATION_TOPLEFT);
     $image->setImagePage(0, 0, 0, 0);
     $image->transformImageColorspace(Imagick::COLORSPACE_SRGB);
     $width = $image->getImageWidth();
