@@ -13,3 +13,5 @@ The minimum number of slides is calculated automatically from the source dimensi
 Output files are numbered left to right. Existing files with the same names are overwritten. Metadata is stripped except ICC profiles. HDR and wide-gamut color handling require validation on real photographs.
 
 Docker build and HEIC decoding have not yet been tested.
+
+Licensed under the [MIT License](LICENSE).
